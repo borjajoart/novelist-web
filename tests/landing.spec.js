@@ -117,3 +117,13 @@ test('la política de privacidad se abre desde la portada y es accesible', async
   expect(violations.map((v) => v.id)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('la versión de tableta arranca con su almacenamiento y sin errores', async ({ page }) => {
+  const errors = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/app/');
+  await expect(page.getByRole('button', { name: 'Nuevo proyecto' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Google Drive…' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
