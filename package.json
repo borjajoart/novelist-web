@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "lint": "html-validate site/index.html && prettier --check .",
+    "lint": "html-validate site/*.html && prettier --check .",
     "format": "prettier --write .",
     "test": "playwright test"
   },

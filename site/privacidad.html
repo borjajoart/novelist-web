@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Privacidad · Novelist</title>
+    <meta name="description" content="Qué datos usa Novelist, dónde se guardan y qué hace si conectas Google Drive." />
+    <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1612" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://borjajoart.github.io/novelist-web/privacidad.html" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <div class="contenedor cabecera__fila">
+        <a class="marca" href="./" aria-label="Novelist, ir al inicio">
+          <img src="assets/icon.svg" alt="" width="32" height="32" />
+          <span>Novelist</span>
+        </a>
+      </div>
+    </header>
+    <main id="contenido" class="seccion">
+      <div class="contenedor contenedor--estrecho legal">
+        <h1>Privacidad</h1>
+        <p>Última actualización: 23 de diciembre de 2026.</p>
+        <p>
+          Novelist es una aplicación gratuita para escribir libros. No tiene servidores propios, publicidad ni
+          estadísticas de uso. Quien la desarrolla no recibe tus textos ni tus datos.
+        </p>
+
+        <h2>Lo que se queda en tu ordenador</h2>
+        <p>
+          Tus libros, imágenes, copias de seguridad y preferencias se guardan en tu ordenador. Al abrirse, la aplicación
+          consulta en GitHub si hay una versión nueva; no envía nada de tus libros y se puede desactivar en
+          Configuración. El informe de errores solo se envía si tú lo haces, y nunca incluye tus textos.
+        </p>
+
+        <h2>Google Drive (opcional)</h2>
+        <p>Solo se usa en las versiones que lo incluyen y si conectas tu cuenta de Google. En ese caso, Novelist:</p>
+        <ul>
+          <li>
+            Guarda en tu Drive copias de tus libros y los archivos necesarios para tener el mismo libro en varios
+            equipos. Van directamente de tu equipo a Google.
+          </li>
+          <li>
+            Pide únicamente el permiso <strong>drive.file</strong>: puede ver, modificar y borrar los archivos que ha
+            creado, y no el resto de tu Drive.
+          </li>
+          <li>Lee el correo de la cuenta conectada para mostrártelo en la aplicación. No se envía a nadie.</li>
+          <li>Guarda la sesión de Google en tu ordenador, cifrada con la protección del sistema operativo.</li>
+        </ul>
+        <p>
+          Estos datos no se comparten, no se venden y no se usan para publicidad ni para entrenar sistemas de
+          inteligencia artificial. El uso de la información recibida de las API de Google cumple la
+          <a href="https://developers.google.com/terms/api-services-user-data-policy">
+            Política de Datos del Usuario de los Servicios de API de Google</a
+          >, incluidos los requisitos de uso limitado.
+        </p>
+
+        <h2>Cómo dejar de usarlo y borrar los datos</h2>
+        <p>
+          En Novelist, abre Google Drive y pulsa «Desconectar». También puedes retirar el permiso desde
+          <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>. Los archivos ya guardados siguen
+          en tu Drive, en la carpeta «Novelist»: puedes borrarla cuando quieras. Los libros de tu ordenador no cambian.
+        </p>
+
+        <h2>Contacto</h2>
+        <p>
+          Para cualquier duda, escribe en
+          <a href="https://github.com/borjajoart/novelist-web/issues">la página del proyecto en GitHub</a>. Es pública:
+          no incluyas datos personales. Si esta política cambia, se publicará aquí con su nueva fecha.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

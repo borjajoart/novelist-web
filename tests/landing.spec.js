@@ -107,3 +107,13 @@ test('sin JavaScript la muestra ya está marcada y las descargas funcionan', asy
   await expect(page.locator('.descarga a.boton')).toHaveCount(3);
   await context.close();
 });
+
+test('la política de privacidad se abre desde la portada y es accesible', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Privacidad', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacidad' })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});

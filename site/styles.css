@@ -819,3 +819,12 @@ details p {
   gap: 0.5rem;
   margin: 0;
 }
+
+/* Página de privacidad: texto corrido, con títulos más discretos que los de la portada. */
+.legal h1 {
+  font-size: 3rem;
+}
+.legal h2 {
+  margin-top: 2.5rem;
+  font-size: 1.75rem;
+}
