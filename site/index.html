@@ -13,8 +13,8 @@
       name="description"
       content="Novelist es una aplicación de escritorio gratuita para Windows y Mac para escribir libros: manuscrito, tarjetas, fichas de personajes, objetivos y exportación a Word, PDF y EPUB."
     />
-    <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1b1612" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e2d8cb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#33291f" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="assets/fonts/newsreader-latin-opsz-normal.woff2"
+      href="assets/fonts/alegreya-sans-latin-800-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -44,194 +44,314 @@
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
-
     <header class="cabecera">
       <div class="contenedor cabecera__fila">
-        <a class="marca" href="#inicio" aria-label="Novelist, ir al inicio">
-          <img src="assets/icon.svg" alt="" width="32" height="32" />
-          <span>Novelist</span>
-        </a>
+        <a class="marca" href="#inicio" aria-label="Novelist, ir al inicio"
+          ><img src="assets/icon.svg" alt="" width="36" height="36" /><span>Novelist</span></a
+        >
         <nav aria-label="Principal">
           <ul class="menu">
             <li><a href="#funciones">Funciones</a></li>
-            <li><a href="#seguridad">Tus textos, a salvo</a></li>
+            <li><a href="#seguridad">Copias de seguridad</a></li>
             <li><a href="#manuales">Manuales</a></li>
             <li><a class="boton boton--pequeno" href="#descargar">Descargar</a></li>
           </ul>
         </nav>
       </div>
     </header>
-
     <main id="contenido">
       <section class="portada" id="inicio" aria-labelledby="titulo">
         <div class="contenedor">
-          <h1 id="titulo">Un lugar <em>tranquilo</em> para escribir tu libro</h1>
           <div class="portada__fila">
-            <p class="entradilla">
-              Novelist reúne el manuscrito, la planificación, los personajes y la exportación final en una sola
-              aplicación. Escribe sin distracciones: todo se guarda solo y tus textos nunca salen de tu ordenador.
-            </p>
-            <div>
-              <div class="acciones">
-                <a class="boton" href="#descargar" id="boton-principal">Descargar Novelist</a>
-                <a class="boton boton--secundario" href="#funciones">Ver qué puede hacer</a>
-              </div>
-              <p class="nota-pequena" id="nota-sistema">
-                Gratis · Sin conexión · Versión 1.6.1 · Windows 10/11 y Mac (chip de Apple o Intel)
+            <div class="portada__texto">
+              <h1 id="titulo">Un lugar tranquilo para escribir tu libro</h1>
+              <p class="entradilla">
+                Novelist reúne el manuscrito, los personajes y la planificación en una aplicación de escritorio. Tus
+                textos nunca salen de tu ordenador.
               </p>
+              <div class="acciones"><a class="boton" href="#descargar" id="boton-principal">Descargar Novelist</a></div>
+              <p class="nota-pequena" id="nota-sistema">Gratis y en español. Para Windows 10 y 11, y para Mac.</p>
+            </div>
+            <div class="demo" id="demo">
+              <div class="demo__ventana">
+                <div class="demo__barra">
+                  <strong>La luz del faro</strong
+                  ><label class="demo__foco"><input type="checkbox" id="demo-foco" /> Modo concentración</label>
+                </div>
+                <div class="demo__cuerpo">
+                  <ul class="demo__arbol">
+                    <li>Prólogo</li>
+                    <li>
+                      La llegada
+                      <ul>
+                        <li class="demo__actual">El puerto</li>
+                        <li>La casa de la abuela</li>
+                      </ul>
+                    </li>
+                    <li>
+                      El cuaderno
+                      <ul>
+                        <li>El desván</li>
+                        <li>Cartas sin remitente</li>
+                      </ul>
+                    </li>
+                    <li>La tormenta</li>
+                    <li>Epílogo</li>
+                  </ul>
+                  <div class="demo__papel" id="demo-texto">
+                    <p>
+                      El autobús la dejó junto al puerto cuando el sol ya se escondía detrás del espigón. Marta bajó con
+                      una sola maleta y la sensación de que alguien la estaba esperando.
+                    </p>
+                    <p>
+                      Las casas blancas subían por la ladera como si quisieran asomarse al mar. En lo alto, apagado
+                      desde hacía años, el faro vigilaba la bahía.
+                    </p>
+                    <p>—Llegas tarde —dijo Elías—. Tu abuela siempre decía que llegarías tarde.</p>
+                  </div>
+                </div>
+                <p class="demo__pie">
+                  <span id="demo-aviso">Una escena de ejemplo</span><span id="demo-palabras">67 palabras</span>
+                </p>
+              </div>
+              <fieldset class="temas">
+                <legend>Elige un tema</legend>
+                <label class="tema tema--claro"
+                  ><input type="radio" name="tema" id="tema-claro" checked /><span>Claro</span></label
+                >
+                <label class="tema tema--sepia"
+                  ><input type="radio" name="tema" id="tema-sepia" /><span>Sepia</span></label
+                >
+                <label class="tema tema--salvia"
+                  ><input type="radio" name="tema" id="tema-salvia" /><span>Salvia</span></label
+                >
+                <label class="tema tema--bruma"
+                  ><input type="radio" name="tema" id="tema-bruma" /><span>Bruma</span></label
+                >
+                <label class="tema tema--petalo"
+                  ><input type="radio" name="tema" id="tema-petalo" /><span>Pétalo</span></label
+                >
+                <label class="tema tema--oscuro"
+                  ><input type="radio" name="tema" id="tema-oscuro" /><span>Oscuro</span></label
+                >
+                <label class="tema tema--medianoche"
+                  ><input type="radio" name="tema" id="tema-medianoche" /><span>Medianoche</span></label
+                >
+                <label class="tema tema--bosque"
+                  ><input type="radio" name="tema" id="tema-bosque" /><span>Bosque</span></label
+                >
+                <label class="tema tema--ciruela"
+                  ><input type="radio" name="tema" id="tema-ciruela" /><span>Ciruela</span></label
+                >
+              </fieldset>
             </div>
           </div>
         </div>
-        <div class="portada__imagen">
-          <figure class="captura contenedor">
-            <img
-              src="assets/capturas/04-ventana-principal.jpg"
-              width="1264"
-              height="735"
-              alt="Ventana principal de Novelist: a la izquierda el árbol del libro con capítulos y escenas, en el centro el texto de la escena «El puerto» y a la derecha su sinopsis, punto de vista, lugar y fecha."
-              fetchpriority="high"
-            />
-          </figure>
+      </section>
+
+      <section class="seccion orden" id="funciones" aria-labelledby="orden-titulo">
+        <div class="contenedor">
+          <div class="orden__cabeza">
+            <h2 id="orden-titulo">Cuéntalo en el orden que quieras</h2>
+            <p>
+              Una novela no siempre se lee en el orden en que ocurre. Pon fecha a las escenas y Novelist te enseña la
+              historia de las dos formas, con los saltos atrás marcados.
+            </p>
+            <fieldset class="selector" id="orden-selector" hidden>
+              <legend class="oculto">Orden de las escenas</legend>
+              <label><input type="radio" name="orden" value="lectura" checked /><span>Como se lee</span></label>
+              <label><input type="radio" name="orden" value="historia" /><span>Como ocurre</span></label>
+            </fieldset>
+          </div>
+          <ol class="escenas" id="escenas">
+            <li class="escena" data-lectura="1" data-historia="2">
+              <div>
+                <h3>Prólogo</h3>
+                <p>Una carta llega al pueblo treinta años tarde.</p>
+              </div>
+              <p class="escena__fecha"><time datetime="1994-03-08">8 de marzo de 1994</time></p>
+            </li>
+            <li class="escena" data-lectura="2" data-historia="3">
+              <div>
+                <h3>El puerto</h3>
+                <p>Marta baja del autobús y Elías la reconoce sin haberla visto nunca.</p>
+              </div>
+              <p class="escena__fecha"><time datetime="2024-10-02">2 de octubre de 2024</time></p>
+            </li>
+            <li class="escena" data-lectura="3" data-historia="4">
+              <div>
+                <h3>El desván</h3>
+                <p>Entre cajas de fotografías aparece un cuaderno de tapas azules.</p>
+              </div>
+              <p class="escena__fecha"><time datetime="2024-10-03">3 de octubre de 2024</time></p>
+            </li>
+            <li class="escena" data-lectura="4" data-historia="1">
+              <div>
+                <h3>Cartas sin remitente</h3>
+                <p>Las cartas firmadas con una E.</p>
+              </div>
+              <p class="escena__fecha">
+                <time datetime="1994-02-20">20 de febrero de 1994</time><span class="escena__salto">Salto atrás</span>
+              </p>
+            </li>
+            <li class="escena" data-lectura="5" data-historia="5">
+              <div>
+                <h3>El temporal</h3>
+                <p>Puerto Alba se queda a oscuras y el faro se enciende solo.</p>
+              </div>
+              <p class="escena__fecha"><time datetime="2024-10-05">5 de octubre de 2024</time></p>
+            </li>
+            <li class="escena" data-lectura="6" data-historia="6">
+              <div>
+                <h3>Epílogo</h3>
+                <p>Marta abre por fin la carta.</p>
+              </div>
+              <p class="escena__fecha"><time datetime="2024-10-06">6 de octubre de 2024</time></p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="tinta apertura" id="funciones" aria-labelledby="funciones-titulo">
+      <section class="seccion seccion--junta vistas" aria-labelledby="vistas-titulo">
         <div class="contenedor">
-          <h2 id="funciones-titulo">Todo lo que necesita un libro</h2>
-          <p class="seccion__intro">
-            Pensada para novelas, ensayos y memorias. Empieza con una plantilla o en blanco y ve dándole forma.
-          </p>
-        </div>
-      </section>
-
-      <div class="seccion seccion--con-tira">
-        <div class="contenedor">
-          <article class="funcion funcion--ancha">
-            <h3>Escribe con calma <span class="nuevo">más temas en la 1.5</span></h3>
-            <div class="funcion__texto">
-              <p>
-                Un editor limpio con el formato justo: títulos, cursivas, citas, listas, separadores de escena y sangría
-                de novela. El modo concentración oculta todo menos el texto, con la línea de escritura centrada y el
-                resto atenuado.
-              </p>
-              <ul class="lista-check">
-                <li>Guardado automático mientras escribes</li>
-                <li>Zoom del texto y siete tipografías</li>
-                <li>Nueve temas claros y oscuros, con el color de acento que prefieras</li>
-                <li>Buscar y reemplazar en el capítulo o en todo el libro</li>
-              </ul>
-            </div>
-            <figure class="captura">
-              <img
-                src="assets/capturas/11-modo-concentracion.jpg"
-                width="1264"
-                height="735"
-                loading="lazy"
-                alt="Modo concentración: solo el texto en pantalla, con el párrafo actual destacado y el resto atenuado."
-              />
-            </figure>
-          </article>
-
-          <article class="funcion">
-            <div class="funcion__texto">
-              <h3>Pule tu texto <span class="nuevo">nuevo en la 1.0</span></h3>
-              <p>
-                Corrector en español y sinónimos con un clic derecho, sin conexión. Activa las marcas de estilo y
-                Novelist te señala repeticiones cercanas, adverbios en «-mente», frases muy largas y tus propias
-                muletillas. Y para oír cómo suena, léelo en voz alta.
-              </p>
-              <ul class="lista-check">
-                <li>Corrector ortográfico y sinónimos</li>
-                <li>Marcas de estilo y muletillas personales</li>
-                <li>Lectura en voz alta y sprints de escritura</li>
-              </ul>
-            </div>
-            <figure class="muestra">
-              <p class="muestra__texto">
-                <span class="m-muletilla">De repente</span>, Marta no contestó. Miró el
-                <span class="m-repeticion">faro</span> <span class="m-adverbio">lentamente</span> y, por un instante, le
-                pareció ver una luz en lo alto del <span class="m-repeticion">faro</span>.
-                <span class="m-larga"
-                  >Elías la saludó desde la barca con un gesto torpe, con las manos llenas de redes y la mirada de quien
-                  conoce todos los secretos del pueblo, mientras el sol se escondía detrás del espigón y las gaviotas
-                  volvían despacio hacia las rocas.</span
-                >
-              </p>
-              <figcaption>
-                <ul class="leyenda">
-                  <li><span class="m-muletilla">Muletilla</span></li>
-                  <li><span class="m-adverbio">Adverbio en -mente</span></li>
-                  <li><span class="m-repeticion">Repetición</span></li>
-                  <li><span class="m-larga">Frase larga</span></li>
-                </ul>
-              </figcaption>
-            </figure>
-          </article>
-
-          <article class="funcion funcion--invertida">
-            <div class="funcion__texto">
-              <h3>Organiza el libro como quieras</h3>
-              <p>
-                Partes, capítulos y escenas en un árbol que reordenas arrastrando. Mira el libro como un tablero de
-                tarjetas o como un esquema con sinopsis, estado, punto de vista y lugar de cada escena.
-              </p>
-              <ul class="lista-check">
-                <li>Tarjetas que se arrastran para cambiar el orden</li>
-                <li>Esquema editable con filtros por estado</li>
-                <li>Colecciones para agrupar sin mover nada</li>
-              </ul>
-            </div>
-            <figure class="captura">
+          <div class="vistas__cabeza">
+            <h2 id="vistas-titulo">Todo el libro a la vista</h2>
+            <fieldset class="selector">
+              <legend class="oculto">Vista del libro</legend>
+              <label><input type="radio" name="vista" id="vista-tarjetas" checked /><span>Tarjetas</span></label>
+              <label><input type="radio" name="vista" id="vista-esquema" /><span>Esquema</span></label>
+              <label><input type="radio" name="vista" id="vista-tiempo" /><span>Línea de tiempo</span></label>
+              <label><input type="radio" name="vista" id="vista-busqueda" /><span>Búsqueda</span></label>
+            </fieldset>
+          </div>
+          <div class="vistas__marco">
+            <figure class="captura vista vista--tarjetas">
               <img
                 src="assets/capturas/12-tarjetas.jpg"
                 width="1264"
                 height="735"
                 loading="lazy"
-                alt="Vista de tarjetas: cada capítulo es una ficha con su sinopsis, el personaje de punto de vista, el lugar y el número de palabras."
+                alt="Vista de tarjetas: cada capítulo es una ficha con su sinopsis, el punto de vista, el lugar y las palabras."
               />
+              <figcaption>Arrastra las tarjetas para cambiar el orden de los capítulos.</figcaption>
             </figure>
-          </article>
-
-          <article class="funcion">
-            <div class="funcion__texto">
-              <h3>Tu historia en el tiempo <span class="nuevo">con eventos en la 1.3</span></h3>
-              <p>
-                Pon fecha a cada escena y mira la línea de tiempo: el orden en que ocurren las cosas, no en el que se
-                leen, con los saltos atrás marcados. Anota cómo se relacionan tus personajes y míralo en un mapa.
-              </p>
-              <ul class="lista-check">
-                <li>Línea de tiempo con flashbacks</li>
-                <li>Eventos y periodos: una guerra pasada, un salto de diez años</li>
-                <li>Mapa de relaciones entre personajes</li>
-                <li>Plantillas: viaje del héroe, Save the Cat, siete puntos</li>
-              </ul>
-            </div>
-            <figure class="captura">
+            <figure class="captura vista vista--esquema">
+              <img
+                src="assets/capturas/13-esquema.jpg"
+                width="1264"
+                height="735"
+                loading="lazy"
+                alt="Esquema del manuscrito en forma de tabla."
+              />
+              <figcaption>Edita sinopsis, estado, punto de vista y lugar, y filtra por estado.</figcaption>
+            </figure>
+            <figure class="captura vista vista--tiempo">
               <img
                 src="assets/capturas/41-eventos-linea-tiempo.jpg"
                 width="1264"
                 height="735"
                 loading="lazy"
-                alt="Línea de tiempo con un evento, un periodo y escenas por fecha; una escena indica que ocurre durante el periodo y otra está marcada como salto atrás."
+                alt="Línea de tiempo con un evento, un periodo y escenas por fecha; una está marcada como salto atrás."
               />
+              <figcaption>Añade eventos y periodos: un naufragio, una guerra pasada, diez años de ausencia.</figcaption>
             </figure>
-          </article>
+            <figure class="captura vista vista--busqueda">
+              <img
+                src="assets/capturas/08-busqueda-global.jpg"
+                width="1264"
+                height="735"
+                loading="lazy"
+                alt="Resultados de buscar «faro» en todo el proyecto."
+              />
+              <figcaption>Busca y reemplaza en un capítulo o en todo el libro.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
 
-          <article class="funcion">
-            <div class="funcion__texto">
-              <h3>Mundos a tu medida <span class="nuevo">árbol libre en la 1.4</span></h3>
+      <section class="seccion pulir" aria-labelledby="pulir-titulo">
+        <div class="contenedor">
+          <h2 id="pulir-titulo">Encuentra lo que se te escapa al releer</h2>
+          <div class="muestra">
+            <p class="muestra__texto">
+              <span class="m-muletilla">De repente</span>, Marta no contestó. Miró el
+              <span class="m-repeticion">faro</span> <span class="m-adverbio">lentamente</span> y, por un instante, le
+              pareció ver una luz en lo alto del <span class="m-repeticion">faro</span>.
+              <span class="m-larga"
+                >Elías la saludó desde la barca con un gesto torpe, con las manos llenas de redes y la mirada de quien
+                conoce todos los secretos del pueblo, mientras el sol se escondía detrás del espigón y las gaviotas
+                volvían despacio hacia las rocas.</span
+              >
+            </p>
+            <fieldset class="leyenda">
+              <legend>Marcas de estilo</legend>
+              <label class="marca-todas"
+                ><input type="radio" name="marca" id="marca-todas" checked /><span>Todas</span></label
+              >
+              <label class="marca-muletilla"
+                ><input type="radio" name="marca" id="marca-muletilla" /><span>Muletilla</span></label
+              >
+              <label class="marca-adverbio"
+                ><input type="radio" name="marca" id="marca-adverbio" /><span>Adverbio en -mente</span></label
+              >
+              <label class="marca-repeticion"
+                ><input type="radio" name="marca" id="marca-repeticion" /><span>Repetición</span></label
+              >
+              <label class="marca-larga"
+                ><input type="radio" name="marca" id="marca-larga" /><span>Frase larga</span></label
+              >
+            </fieldset>
+          </div>
+          <div class="pulir__notas">
+            <p>Novelist señala repeticiones cercanas, adverbios, frases muy largas y las muletillas que tú le digas.</p>
+            <p>El corrector y los sinónimos están a un clic derecho y funcionan sin conexión.</p>
+            <p>También puede leerte el texto en voz alta, para oír cómo suena.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion gente" aria-labelledby="gente-titulo">
+        <div class="contenedor gente__rejilla">
+          <div class="gente__texto">
+            <h2 id="gente-titulo">Recuerda quién es quién</h2>
+            <p>
+              Cada personaje y cada lugar tiene su ficha, con fotos, campos propios y las escenas donde aparece. Anota
+              quién es familia de quién, quién protege a quién, y míralo en un mapa o como árbol genealógico.
+            </p>
+            <p>Los mapas, las fotos y los PDF que adjuntes se guardan dentro del libro.</p>
+          </div>
+          <figure class="captura captura--ventana gente__mapa">
+            <img
+              src="assets/capturas/29-mapa-relaciones.jpg"
+              width="1232"
+              height="703"
+              loading="lazy"
+              alt="Mapa de relaciones con fotos: un árbol familiar de tres generaciones y Elías aparte, unido a Marta y a Rosa por relaciones como «amor de juventud»."
+            />
+          </figure>
+          <figure class="captura gente__ficha">
+            <img
+              src="assets/capturas/14-ficha-personaje.jpg"
+              width="1264"
+              height="735"
+              loading="lazy"
+              alt="Ficha del personaje Marta con su foto, alias, edad, apariencia, personalidad y motivaciones."
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="seccion mundo" aria-labelledby="mundo-titulo">
+        <div class="contenedor">
+          <h2 id="mundo-titulo">¿Tu mundo tiene otro calendario?</h2>
+          <p class="mundo__fecha">Lunadía, 20 de Deshielo del año 1994 de la Tercera Edad</p>
+          <div class="mundo__fila">
+            <div>
+              <p>Inventa los días de la semana, los meses y las eras. La línea de tiempo usará tus fechas.</p>
               <p>
-                Para fantasía y ciencia ficción, activa Worldbuilding en ese libro: carpetas y documentos de texto
-                libre, a tantos niveles como necesites, para tus reinos, sociedades, historia y magia. Si tu mundo tiene
-                otro calendario, inventa sus meses, sus días y su era, y la línea de tiempo lo usará. En una novela
-                realista no aparece nada de esto.
+                Para fantasía y ciencia ficción, activa la sección Mundo y ordena a tu manera reinos, sociedades,
+                historia y magia. Si escribes una novela realista, no verás nada de esto.
               </p>
-              <ul class="lista-check">
-                <li>Se activa o se oculta en cada libro, sin borrar nada</li>
-                <li>Empieza con geografía, sociedad e historia; la magia es opcional</li>
-                <li>Meses con los días que quieras y años con los meses que quieras</li>
-                <li>Años negativos, días de la semana y eras propias</li>
-              </ul>
             </div>
             <figure class="captura">
               <img
@@ -242,77 +362,67 @@
                 alt="Línea de tiempo con un calendario inventado: fechas como «Lunadía, 20 de Deshielo del año 1994 de la Tercera Edad» y un salto atrás marcado."
               />
             </figure>
-          </article>
+          </div>
+        </div>
+      </section>
 
-          <article class="funcion funcion--invertida">
-            <div class="funcion__texto">
-              <h3>
-                Personajes, lugares e investigación <span class="nuevo">con foto y árbol familiar en la 1.1</span>
-              </h3>
-              <p>
-                Cada personaje tiene su foto y cada personaje y lugar, su ficha: apariencia, motivaciones, ambiente…
-                Novelist te muestra en qué escenas aparece y guarda dentro del libro las fotos, mapas o PDF que
-                adjuntes.
-              </p>
-              <ul class="lista-check">
-                <li>Fichas con campos propios y personalizados</li>
-                <li>«Aparece en»: escenas de cada personaje o lugar</li>
-                <li>Adjuntos con miniaturas y sin duplicados</li>
-                <li>Mapa con fotos que se ordena a mano o como árbol genealógico</li>
-              </ul>
-            </div>
-            <figure class="captura">
-              <img
-                src="assets/capturas/14-ficha-personaje.jpg"
-                width="1264"
-                height="735"
-                loading="lazy"
-                alt="Ficha del personaje Marta con su foto, alias, edad, apariencia, personalidad y motivaciones."
-              />
-            </figure>
-          </article>
+      <section class="seccion revisar" aria-labelledby="revisar-titulo">
+        <div class="contenedor revisar__rejilla">
+          <figure class="captura captura--ventana">
+            <img
+              src="assets/capturas/10-instantaneas-comparar.jpg"
+              width="768"
+              height="373"
+              loading="lazy"
+              alt="Comparación de la escena «El puerto» con su primera versión: la frase añadida aparece resaltada."
+            />
+          </figure>
+          <div>
+            <h2 id="revisar-titulo">Reescribe sin miedo</h2>
+            <p>
+              Guarda una instantánea antes de tocar una escena. Después podrás comparar las dos versiones palabra a
+              palabra y volver a la anterior.
+            </p>
+            <p>Deja comentarios en el margen, resalta lo que quieras revisar y marca cada nota como resuelta.</p>
+          </div>
+        </div>
+      </section>
 
-          <article class="funcion">
-            <div class="funcion__texto">
-              <h3>Revisa sin miedo</h3>
-              <p>
-                Deja comentarios sobre el texto, resalta lo que quieras revisar y crea instantáneas antes de reescribir
-                una escena. Compara versiones palabra a palabra y vuelve atrás cuando quieras.
-              </p>
-              <ul class="lista-check">
-                <li>Comentarios de revisión que se marcan como resueltos</li>
-                <li>Instantáneas con comparación de cambios</li>
-                <li>Listas de tareas en las notas</li>
-              </ul>
-            </div>
-            <figure class="captura">
-              <img
-                src="assets/capturas/09-comentarios.jpg"
-                width="1264"
-                height="735"
-                loading="lazy"
-                alt="Una escena con una frase resaltada y un comentario de revisión en el panel lateral."
-              />
-            </figure>
-          </article>
+      <section class="seccion ritmo" aria-labelledby="ritmo-titulo">
+        <div class="contenedor ritmo__rejilla">
+          <div>
+            <h2 id="ritmo-titulo">Avanza un poco cada día</h2>
+            <p>
+              Ponte un objetivo diario y mira cuánto llevas. Si te cuesta empezar, haz un sprint: eliges los minutos y
+              las palabras, y escribes sin parar.
+            </p>
+          </div>
+          <figure class="captura captura--ventana ritmo__progreso">
+            <img
+              src="assets/capturas/18-progreso.jpg"
+              width="768"
+              height="503"
+              loading="lazy"
+              alt="Progreso: palabras del libro, de hoy y de la sesión, con una gráfica diaria."
+            />
+          </figure>
+          <figure class="captura captura--ventana ritmo__sprint">
+            <img
+              src="assets/capturas/33-sprint-resultado.jpg"
+              width="448"
+              height="441"
+              loading="lazy"
+              alt="Resultado de un sprint de escritura con las palabras escritas y el objetivo."
+            />
+          </figure>
+        </div>
+      </section>
 
-          <article class="funcion funcion--invertida">
-            <div class="funcion__texto">
-              <h3>Del borrador al libro</h3>
-              <p>
-                Exporta el manuscrito a Word, PDF listo para imprimir, EPUB, Markdown o texto. Elige portada, página de
-                título, índice, tamaño de página y tipografía, y míralo en la vista previa antes de guardarlo.
-              </p>
-              <ul class="lista-check">
-                <li>Cinco formatos de exportación</li>
-                <li>
-                  Léelo a doble página, como en papel, antes de exportar <span class="nuevo">nuevo en la 1.6</span>
-                </li>
-                <li>Importa tus borradores de Word, Markdown o TXT</li>
-                <li>Objetivos diarios y gráfica de progreso</li>
-              </ul>
-            </div>
-            <figure class="captura">
+      <section class="seccion libro" aria-labelledby="libro-titulo">
+        <div class="contenedor">
+          <h2 id="libro-titulo">Del borrador al libro</h2>
+          <div class="libro__fila">
+            <figure class="captura captura--ventana">
               <img
                 src="assets/capturas/19-compilar.jpg"
                 width="1024"
@@ -321,175 +431,62 @@
                 alt="Ventana de compilar y exportar: formato PDF elegido, capítulos marcados, portada y vista previa con el título y el índice."
               />
             </figure>
-          </article>
-
-          <h3 class="mas">Más funciones</h3>
-        </div>
-
-        <section class="tira" aria-label="Capturas de más funciones" tabindex="0">
-          <ul>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/29-mapa-relaciones.jpg"
-                  width="1232"
-                  height="703"
-                  loading="lazy"
-                  alt="Mapa de relaciones con fotos: un árbol familiar de tres generaciones y Elías aparte, unido a Marta y a Rosa por relaciones como «amor de juventud»."
-                />
-                <figcaption>Mapa de relaciones como árbol genealógico</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/37-worldbuilding-mundo.jpg"
-                  width="1264"
-                  height="735"
-                  loading="lazy"
-                  alt="La sección Mundo en el árbol, con Geografía y Sociedad desplegadas, y un documento abierto en el editor."
-                />
-                <figcaption>La sección Mundo</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/13-esquema.jpg"
-                  width="1264"
-                  height="735"
-                  loading="lazy"
-                  alt="Esquema del manuscrito en forma de tabla."
-                />
-                <figcaption>Esquema del libro</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/33-sprint-resultado.jpg"
-                  width="448"
-                  height="441"
-                  loading="lazy"
-                  alt="Resultado de un sprint de escritura con las palabras escritas y el objetivo."
-                />
-                <figcaption>Sprints de escritura</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/25-tema-oscuro.jpg"
-                  width="1264"
-                  height="735"
-                  loading="lazy"
-                  alt="Novelist con el tema oscuro."
-                />
-                <figcaption>Tema oscuro</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/18-progreso.jpg"
-                  width="768"
-                  height="503"
-                  loading="lazy"
-                  alt="Progreso: palabras del libro, de hoy y de la sesión, con una gráfica diaria."
-                />
-                <figcaption>Objetivos y progreso</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/08-busqueda-global.jpg"
-                  width="1264"
-                  height="735"
-                  loading="lazy"
-                  alt="Resultados de buscar «faro» en todo el proyecto."
-                />
-                <figcaption>Búsqueda en todo el libro</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/35-visita-guiada.jpg"
-                  width="1264"
-                  height="735"
-                  loading="lazy"
-                  alt="Visita guiada: el primer paso resalta el árbol del libro."
-                />
-                <figcaption>Visita guiada la primera vez</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/26-tema-sepia.jpg"
-                  width="1264"
-                  height="735"
-                  loading="lazy"
-                  alt="Novelist con el tema sepia."
-                />
-                <figcaption>Tema sepia, uno de los nueve que puedes elegir</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="captura">
-                <img
-                  src="assets/capturas/23-paleta.jpg"
-                  width="576"
-                  height="276"
-                  loading="lazy"
-                  alt="Paleta de comandos con resultados para «tar»."
-                />
-                <figcaption>Paleta de comandos (Ctrl+K)</figcaption>
-              </figure>
-            </li>
-          </ul>
-        </section>
-      </div>
-
-      <section class="seccion tinta" id="seguridad" aria-labelledby="seguridad-titulo">
-        <div class="contenedor">
-          <h2 id="seguridad-titulo">Tus textos, a salvo</h2>
-          <p class="seccion__intro">
-            Lo más importante de un libro es no perderlo. Novelist está hecha con eso en mente.
-          </p>
-          <ul class="filas">
-            <li class="fila">
-              <h3>Se guarda solo</h3>
+            <div>
+              <ul class="formatos">
+                <li>Word</li>
+                <li>PDF</li>
+                <li>EPUB</li>
+                <li>Markdown</li>
+                <li>Texto</li>
+              </ul>
               <p>
-                Unos instantes después de dejar de escribir. Y si el ordenador se apaga de golpe, recupera lo que
-                faltaba.
+                Elige la portada, el índice, el tamaño de página y la tipografía. Antes de exportar puedes leerlo a
+                doble página, como en papel.
               </p>
-            </li>
-            <li class="fila">
-              <h3>Copias automáticas</h3>
-              <p>Al abrir, al cerrar y cada 15 minutos. Restaurar una copia guarda antes el estado actual.</p>
-            </li>
-            <li class="fila">
-              <h3>En tu ordenador</h3>
-              <p>
-                Sin cuentas ni nube. Solo consulta si hay versiones nuevas: nada de lo que escribes sale de tu equipo.
-              </p>
-            </li>
-            <li class="fila">
-              <h3>Fácil de llevar</h3>
-              <p>Una copia completa en un solo archivo para guardarla aparte o abrirla en otro ordenador.</p>
-            </li>
-          </ul>
+              <p>¿Ya tienes un borrador? Impórtalo desde Word, Markdown o TXT.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="seccion" id="descargar" aria-labelledby="descargar-titulo">
+      <section class="seccion seguridad" id="seguridad" aria-labelledby="seguridad-titulo">
+        <div class="contenedor seguridad__rejilla">
+          <h2 id="seguridad-titulo">Tus textos, a salvo</h2>
+          <dl class="garantias">
+            <div>
+              <dt>Se guarda solo</dt>
+              <dd>
+                Lo hace unos instantes después de que dejes de escribir. Si el ordenador se apaga de golpe, recupera lo
+                que faltaba.
+              </dd>
+            </div>
+            <div>
+              <dt>Hace copias automáticas</dt>
+              <dd>
+                Al abrir, al cerrar y cada 15 minutos. Antes de restaurar una copia, guarda cómo está el libro en ese
+                momento.
+              </dd>
+            </div>
+            <div>
+              <dt>Se queda en tu ordenador</dt>
+              <dd>
+                Sin cuentas ni nube. Novelist solo se conecta para ver si hay una versión nueva, y puedes desactivarlo.
+              </dd>
+            </div>
+            <div>
+              <dt>Cabe en un archivo</dt>
+              <dd>Guarda una copia completa del libro en un único archivo y ábrela en otro ordenador.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="seccion descargar" id="descargar" aria-labelledby="descargar-titulo">
         <div class="contenedor">
-          <h2 id="descargar-titulo">Descargar Novelist</h2>
-          <p class="seccion__intro">
-            Versión 1.6.1. Gratuita, en español y sin anuncios. A partir de ahora avisa sola de las versiones nuevas.
-          </p>
+          <div class="descargar__cabeza">
+            <h2 id="descargar-titulo">Descargar Novelist</h2>
+            <p>Versión 1.6.1. Gratuita, sin anuncios y sin suscripciones.</p>
+          </div>
           <ul class="descargas">
             <li class="descarga" data-sistema="windows">
               <div class="descarga__texto">
@@ -531,10 +528,9 @@
           <div class="aviso" role="note">
             <h3>La primera vez saldrá un aviso</h3>
             <p>
-              Esta versión aún no está firmada con un certificado de pago, así que Windows y macOS avisan de que no
-              conocen al desarrollador. Es normal y se resuelve en un par de pasos: en Windows,
-              <strong>Más información → Ejecutar de todas formas</strong>; en Mac, sigue la
-              <a href="descargas/Guia-de-instalacion.pdf">guía de instalación</a>.
+              Windows y macOS avisan de que no conocen al desarrollador porque Novelist no está firmada con un
+              certificado de pago. En Windows, pulsa <strong>Más información → Ejecutar de todas formas</strong>. En
+              Mac, sigue la <a href="descargas/Guia-de-instalacion.pdf">guía de instalación</a>.
             </p>
           </div>
           <p class="nota-pequena descargar__pie">
@@ -544,103 +540,99 @@
         </div>
       </section>
 
-      <section class="seccion seccion--suave" id="manuales" aria-labelledby="manuales-titulo">
+      <section class="seccion manuales-seccion" id="manuales" aria-labelledby="manuales-titulo">
         <div class="contenedor">
           <h2 id="manuales-titulo">Manuales</h2>
           <ul class="manuales">
             <li class="manual">
-              <img src="assets/portada-guia.jpg" width="655" height="927" loading="lazy" alt="" />
-              <div>
-                <h3>Guía de instalación</h3>
-                <p>
-                  Paso a paso para Windows y Mac, qué hacer con los avisos de seguridad y dónde se guardan tus libros.
-                </p>
-                <a class="enlace-descarga" href="descargas/Guia-de-instalacion.pdf" download>
-                  Descargar la guía de instalación<span class="boton__detalle">PDF · 9 páginas · 168 KB</span>
-                </a>
-              </div>
-            </li>
-            <li class="manual">
               <img src="assets/portada-manual.jpg" width="655" height="927" loading="lazy" alt="" />
               <div>
                 <h3>Manual de uso</h3>
-                <p>
-                  Todas las funciones explicadas con capturas: escribir, organizar, revisar el estilo, línea de tiempo,
-                  exportar y copias de seguridad.
-                </p>
-                <a class="enlace-descarga" href="descargas/Manual-de-Novelist.pdf" download>
-                  Descargar el manual de uso<span class="boton__detalle">PDF · 44 páginas · 3,0 MB</span>
-                </a>
+                <p>Todas las funciones explicadas con capturas.</p>
+                <a class="enlace-descarga" href="descargas/Manual-de-Novelist.pdf" download
+                  >Descargar el manual de uso</a
+                >
+                <p class="nota-pequena">PDF, 44 páginas, 3,0 MB</p>
+              </div>
+            </li>
+            <li class="manual">
+              <img src="assets/portada-guia.jpg" width="655" height="927" loading="lazy" alt="" />
+              <div>
+                <h3>Guía de instalación</h3>
+                <p>Paso a paso para Windows y Mac, y dónde se guardan tus libros.</p>
+                <a class="enlace-descarga" href="descargas/Guia-de-instalacion.pdf" download
+                  >Descargar la guía de instalación</a
+                >
+                <p class="nota-pequena">PDF, 9 páginas, 168 KB</p>
               </div>
             </li>
           </ul>
         </div>
       </section>
 
-      <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
-        <div class="contenedor contenedor--estrecho">
+      <section class="seccion preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+        <div class="contenedor preguntas__rejilla">
           <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-          <details>
-            <summary>¿Cuesta algo?</summary>
-            <p>No. Es gratuita, sin anuncios y sin suscripciones.</p>
-          </details>
-          <details>
-            <summary>¿Necesito internet o una cuenta?</summary>
-            <p>
-              No. Funciona sin conexión y no pide registrarse. Solo se conecta para comprobar si hay una versión nueva
-              (se puede desactivar). Tus libros se guardan en la carpeta Documentos/Novelist.
-            </p>
-          </details>
-          <details>
-            <summary>¿Por qué Windows o macOS dicen que no conocen al desarrollador?</summary>
-            <p>
-              Porque esta versión no está firmada con un certificado de pago. El aviso sale con cualquier programa sin
-              firmar; la <a href="descargas/Guia-de-instalacion.pdf">guía de instalación</a> explica cómo continuar.
-            </p>
-          </details>
-          <details>
-            <summary>¿Funciona en un Mac con procesador Intel?</summary>
-            <p>
-              Sí. Descarga la versión «Mac con procesador Intel». Si no sabes cuál es el tuyo, mira en el menú Apple →
-              Acerca de este Mac: si pone «Chip Apple», usa la otra.
-            </p>
-          </details>
-          <details>
-            <summary>¿Cómo se actualiza?</summary>
-            <p>
-              En Windows, sola: descarga la versión nueva y la instala al cerrar. En Mac te avisa y te lleva a la
-              descarga, porque macOS no deja que una aplicación sin firmar se actualice sola. Tus libros nunca se tocan.
-            </p>
-          </details>
-          <details>
-            <summary>¿Mis libros de versiones anteriores siguen funcionando?</summary>
-            <p>
-              Sí. Al abrirlos con una versión nueva se actualizan solos. Después ya no se pueden abrir con una versión
-              anterior de Novelist.
-            </p>
-          </details>
-          <details>
-            <summary>¿Puedo llevar mi libro a otro ordenador?</summary>
-            <p>
-              Sí. Dentro del libro, «Datos y objetivos del proyecto» → «Guardar copia completa…» crea un único archivo.
-              En el otro ordenador, «Abrir copia completa…» desde la pantalla de inicio.
-            </p>
-          </details>
-          <details>
-            <summary>¿En qué formatos puedo exportar?</summary>
-            <p>Word (DOCX), PDF, EPUB, Markdown y texto plano.</p>
-          </details>
+          <div>
+            <details>
+              <summary>¿Cuesta algo?</summary>
+              <p>No. Es gratuita, sin anuncios y sin suscripciones.</p>
+            </details>
+            <details>
+              <summary>¿Necesito internet o una cuenta?</summary>
+              <p>
+                No. Funciona sin conexión y no pide registrarse. Solo se conecta para comprobar si hay una versión nueva
+                (se puede desactivar). Tus libros se guardan en la carpeta Documentos/Novelist.
+              </p>
+            </details>
+            <details>
+              <summary>¿Por qué Windows o macOS dicen que no conocen al desarrollador?</summary>
+              <p>
+                Porque esta versión no está firmada con un certificado de pago. El aviso sale con cualquier programa sin
+                firmar; la <a href="descargas/Guia-de-instalacion.pdf">guía de instalación</a> explica cómo continuar.
+              </p>
+            </details>
+            <details>
+              <summary>¿Funciona en un Mac con procesador Intel?</summary>
+              <p>
+                Sí. Descarga la versión «Mac con procesador Intel». Si no sabes cuál es el tuyo, mira en el menú Apple →
+                Acerca de este Mac: si pone «Chip Apple», usa la otra.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cómo se actualiza?</summary>
+              <p>
+                En Windows, sola: descarga la versión nueva y la instala al cerrar. En Mac te avisa y te lleva a la
+                descarga, porque macOS no deja que una aplicación sin firmar se actualice sola. Tus libros nunca se
+                tocan.
+              </p>
+            </details>
+            <details>
+              <summary>¿Mis libros de versiones anteriores siguen funcionando?</summary>
+              <p>
+                Sí. Al abrirlos con una versión nueva se actualizan solos. Después ya no se pueden abrir con una versión
+                anterior de Novelist.
+              </p>
+            </details>
+            <details>
+              <summary>¿Puedo llevar mi libro a otro ordenador?</summary>
+              <p>
+                Sí. Dentro del libro, «Datos y objetivos del proyecto» → «Guardar copia completa…» crea un único
+                archivo. En el otro ordenador, «Abrir copia completa…» desde la pantalla de inicio.
+              </p>
+            </details>
+            <details>
+              <summary>¿En qué formatos puedo exportar?</summary>
+              <p>Word (DOCX), PDF, EPUB, Markdown y texto plano.</p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
-
     <footer class="pie">
       <div class="contenedor pie__fila">
-        <p>
-          <img src="assets/icon.svg" alt="" width="20" height="20" />
-          Novelist · Hecha con cariño en España
-        </p>
-        <p><a href="privacidad.html">Privacidad</a> · <a href="#inicio">Volver arriba</a></p>
+        <p><img src="assets/icon.svg" alt="" width="24" height="24" /> Novelist · Hecha con cariño en España</p>
+        <p><a href="privacidad.html">Privacidad</a> <a href="#inicio">Volver arriba</a></p>
       </div>
     </footer>
   </body>

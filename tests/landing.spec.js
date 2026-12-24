@@ -71,11 +71,13 @@ test('destaca la descarga del sistema del visitante', async ({ browser }) => {
   await context.close();
 });
 
-test('sin desplazamiento horizontal en pantallas pequeñas', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto('/');
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+test('sin desplazamiento horizontal en ningún ancho', async ({ page }) => {
+  for (const width of [320, 390, 820, 1024, 1180, 1300, 1440]) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('/');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `a ${width}px`).toBeLessThanOrEqual(0);
+  }
 });
 
 test('sin errores en la consola', async ({ page }) => {
@@ -91,12 +93,58 @@ test('las fuentes propias cargan y las marcas de la muestra aparecen al llegar a
   await page.goto('/');
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;
-    return [document.fonts.check('300 48px Newsreader'), document.fonts.check('16px "Instrument Sans"')];
+    return [document.fonts.check('800 48px "Alegreya Sans"'), document.fonts.check('20px Alegreya')];
   });
   expect(loaded).toEqual([true, true]);
   const sample = page.locator('.muestra');
   await sample.scrollIntoViewIfNeeded();
   await expect(sample).not.toHaveClass(/muestra--pendiente/);
+});
+
+test('en la ventana de ejemplo se escribe, se cambia de tema y se destaca el párrafo', async ({ page }) => {
+  await page.goto('/');
+  const paper = page.getByRole('textbox', { name: 'Escena de ejemplo' });
+  await expect(page.locator('#demo-palabras')).toHaveText('67 palabras');
+  await paper.locator('p').last().click();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.type(' Y sonrió.');
+  await expect(page.locator('#demo-palabras')).toHaveText('69 palabras');
+  await page.getByLabel('Modo concentración').check();
+  await expect(paper.locator('p').last()).toHaveCSS('opacity', '1');
+  await expect(paper.locator('p').first()).toHaveCSS('opacity', '0.3');
+  await page.getByRole('radio', { name: 'Sepia' }).check();
+  await expect(paper).toHaveCSS('background-color', 'rgb(246, 238, 221)');
+});
+
+test('todos los temas de la ventana de ejemplo tienen contraste suficiente', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const theme of await page.locator('.temas input').all()) {
+    await theme.check();
+    const { violations } = await new AxeBuilder({ page }).include('#demo').withRules(['color-contrast']).analyze();
+    expect(violations.flatMap((v) => v.nodes.map((n) => n.failureSummary))).toEqual([]);
+  }
+});
+
+test('las escenas se ordenan como se leen o como ocurren, y las vistas se alternan', async ({ page }) => {
+  await page.goto('/');
+  const first = page.locator('.escena h3').first();
+  await expect(first).toHaveText('Prólogo');
+  await page.getByRole('radio', { name: 'Como ocurre' }).check();
+  await expect(first).toHaveText('Cartas sin remitente');
+  const dates = await page.locator('.escena time').evaluateAll((ts) => ts.map((t) => t.dateTime));
+  expect(dates).toEqual([...dates].sort());
+  await page.getByRole('radio', { name: 'Como se lee' }).check();
+  await expect(first).toHaveText('Prólogo');
+  for (const [name, id] of [
+    ['Esquema', 'esquema'],
+    ['Línea de tiempo', 'tiempo'],
+    ['Búsqueda', 'busqueda'],
+  ]) {
+    await page.getByRole('radio', { name }).check();
+    await expect(page.locator('.vista:visible')).toHaveCount(1);
+    await expect(page.locator(`.vista--${id}`)).toBeVisible();
+  }
 });
 
 test('sin JavaScript la muestra ya está marcada y las descargas funcionan', async ({ browser }) => {
