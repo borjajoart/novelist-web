@@ -1,13 +1,11 @@
 // La lista y la versión las rellena la compilación (vite.web.config.mts).
-const CACHE = `novelist-${"7d1b91884b90aea3"}`;
-const FILES = ["./","./apple-touch-icon.png","./assets/BackupsDialog-v3mQ7ONt.js","./assets/BookContent-jsLTy6Ox.js","./assets/BookReader-DPxJ5Mht.js","./assets/CompileDialog-BPXEtjdd.js","./assets/Corkboard-CIbAvVMZ.js","./assets/ImportDialog-QGaXE_oe.js","./assets/Outliner-CJt6qXSE.js","./assets/ProgressDialog-CXZcnPWl.js","./assets/ProjectWorkspace-_gnYFGZQ.js","./assets/Timeline-DquQIql2.js","./assets/api-wYIa8vth.js","./assets/cloudStore-DmaJLCHX.js","./assets/index-BZHypZF4.js","./assets/index-CEkmcF8U.css","./assets/notifications-CWp7OVEP.js","./assets/planningModel-CfO5q_2q.js","./assets/projectStore-CFwrTsBK.js","./assets/rolldown-runtime-XKyaHtl9.js","./assets/sqlite3-1OfyVWLO.wasm","./assets/sqlite3-opfs-async-proxy-DZfWh9lZ.js","./assets/timelineEventsStore-BwbuNPHe.js","./assets/types-aKwcGEmV.js","./assets/worker-CqogB1f_.js","./favicon-32.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE = `novelist-${"dda023ecedc1eb63"}`;
+const FILES = ["./","./apple-touch-icon.png","./assets/BackupsDialog-mFlGlXF1.js","./assets/BookContent-jsLTy6Ox.js","./assets/BookReader-BxqmZrg3.js","./assets/CompileDialog-BWA3AwjT.js","./assets/Corkboard-BW8So_Bj.js","./assets/ImportDialog-Cf9mKv9a.js","./assets/Outliner--YCAY7jC.js","./assets/ProgressDialog-SCKx69Pw.js","./assets/ProjectWorkspace-Cf7Uhnbj.js","./assets/Timeline-Cx6SunK9.js","./assets/api-wYIa8vth.js","./assets/cloudStore-C6ZhFXOQ.js","./assets/index-BaK5ToUj.js","./assets/index-Ciap6j3W.css","./assets/notifications-CWp7OVEP.js","./assets/planningModel-Dh47yIox.js","./assets/projectStore-B1Voz11D.js","./assets/rolldown-runtime-XKyaHtl9.js","./assets/sqlite3-1OfyVWLO.wasm","./assets/sqlite3-opfs-async-proxy-DZfWh9lZ.js","./assets/timelineEventsStore-BwbuNPHe.js","./assets/types-aKwcGEmV.js","./assets/worker-0_ZiWveD.js","./favicon-32.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 
+// Sin `skipWaiting`: activarse borra lo guardado de la versión anterior, y una pantalla abierta todavía lo necesita.
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
-      .then(() => self.skipWaiting()),
+    caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))),
   );
 });
 self.addEventListener('activate', (event) => {
@@ -37,7 +35,8 @@ self.addEventListener('fetch', (event) => {
         }
         return (await cache.match('./')) ?? Response.error();
       }
-      return (await cache.match(event.request)) ?? fetch(event.request);
+      // La pantalla puede ser de una versión ya guardada que aún espera para activarse.
+      return (await cache.match(event.request)) ?? (await caches.match(event.request)) ?? fetch(event.request);
     })(),
   );
 });
