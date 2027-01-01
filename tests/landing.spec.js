@@ -197,6 +197,7 @@ test('la versión de tableta arranca con su almacenamiento y sin errores', async
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/app/');
+  await page.getByRole('button', { name: 'Seguir en el navegador' }).click();
   await expect(page.getByRole('button', { name: 'Nuevo proyecto' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Google Drive…' })).toBeVisible();
   expect(errors).toEqual([]);
