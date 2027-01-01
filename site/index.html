@@ -53,6 +53,7 @@
           <ul class="menu">
             <li><a href="#funciones">Funciones</a></li>
             <li><a href="#seguridad">Copias de seguridad</a></li>
+            <li><a href="#tableta">Tableta</a></li>
             <li><a href="#manuales">Manuales</a></li>
             <li><a class="boton boton--pequeno" href="#descargar">Descargar</a></li>
           </ul>
@@ -66,11 +67,13 @@
             <div class="portada__texto">
               <h1 id="titulo">Un lugar tranquilo para escribir tu libro</h1>
               <p class="entradilla">
-                Novelist reúne el manuscrito, los personajes y la planificación en una aplicación de escritorio. Tus
-                textos nunca salen de tu ordenador.
+                Novelist reúne el manuscrito, los personajes y la planificación en una aplicación para escribir libros.
+                Tus textos se quedan en tu ordenador, salvo que conectes tu Google Drive.
               </p>
               <div class="acciones"><a class="boton" href="#descargar" id="boton-principal">Descargar Novelist</a></div>
-              <p class="nota-pequena" id="nota-sistema">Gratis y en español. Para Windows 10 y 11, y para Mac.</p>
+              <p class="nota-pequena" id="nota-sistema">
+                Gratis y en español. Para Windows, Mac y, en pruebas, iPad y tableta Android.
+              </p>
             </div>
             <div class="demo" id="demo">
               <div class="demo__ventana">
@@ -525,6 +528,13 @@
                 Descargar para Mac (Intel)<span class="boton__detalle">.dmg · 151 MB</span>
               </a>
             </li>
+            <li class="descarga" data-sistema="tableta">
+              <div class="descarga__texto">
+                <h3>iPad y tableta Android</h3>
+                <p>En pruebas. Se instala desde el navegador, sin tienda de aplicaciones.</p>
+              </div>
+              <a class="boton" href="#tableta">Instalar en la tableta</a>
+            </li>
           </ul>
           <div class="aviso" role="note">
             <h3>La primera vez saldrá un aviso</h3>
@@ -541,6 +551,87 @@
         </div>
       </section>
 
+      <section class="seccion tableta" id="tableta" aria-labelledby="tableta-titulo">
+        <div class="contenedor">
+          <div class="tableta__cabeza">
+            <h2 id="tableta-titulo">Novelist en tu tableta</h2>
+            <p>Sigue el mismo libro en un iPad o en una tableta Android. Es una versión en pruebas.</p>
+          </div>
+          <div class="tableta__aviso" role="note">
+            <h3>Instálala antes de escribir</h3>
+            <p>
+              Se abre en una página web, pero <strong>no la uses desde el navegador</strong>. El iPad puede borrar lo
+              que escribas en una pestaña de Safari si pasas unos días sin abrirla, y la aplicación instalada no ve los
+              libros del navegador.
+            </p>
+            <a class="boton" href="app/">Abrir la página para instalarla</a>
+            <p class="nota-pequena">Ábrela en la tableta: con Safari en el iPad y con Chrome en Android.</p>
+          </div>
+          <div class="tableta__pasos">
+            <div>
+              <h3>En el iPad</h3>
+              <ol>
+                <li>Abre la página con <strong>Safari</strong>.</li>
+                <li>
+                  Pulsa <strong>Compartir</strong>, el cuadrado con una flecha hacia arriba. Si no lo ves, está dentro
+                  del botón <strong>···</strong>.
+                </li>
+                <li>Elige <strong>Añadir a pantalla de inicio</strong>. Si no aparece, baja por la lista.</li>
+                <li>Si sale <strong>Abrir como app web</strong>, déjalo activado. Pulsa <strong>Añadir</strong>.</li>
+                <li>Cierra Safari y abre Novelist <strong>siempre desde su icono</strong>.</li>
+              </ol>
+            </div>
+            <div>
+              <h3>En una tableta Android</h3>
+              <ol>
+                <li>Abre la página con <strong>Chrome</strong>.</li>
+                <li>
+                  Pulsa el menú <strong>⋮</strong> y elige <strong>Instalar aplicación</strong> o
+                  <strong>Añadir a pantalla de inicio</strong>.
+                </li>
+                <li>Si pregunta, elige <strong>Instalar</strong>, no «Crear acceso directo».</li>
+                <li>Cierra Chrome y abre Novelist <strong>siempre desde su icono</strong>.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="tableta__prueba">
+            Está bien instalada si, al abrirla desde su icono, no se ve la barra de direcciones del navegador.
+          </p>
+          <div class="tableta__libro">
+            <figure class="captura">
+              <img
+                src="assets/capturas/45-tableta-escribir.jpg"
+                width="1180"
+                height="820"
+                loading="lazy"
+                alt="Novelist en una tableta: el árbol del libro a la izquierda y el capítulo abierto a la derecha."
+              />
+            </figure>
+            <div>
+              <h3>Abre en ella el libro del ordenador</h3>
+              <ol>
+                <li>
+                  En el ordenador, abre el libro, conecta tu cuenta en <strong>Más opciones → Google Drive</strong> y
+                  activa <strong>Sincronizar este libro</strong>.
+                </li>
+                <li>
+                  En la tableta, pulsa <strong>Google Drive…</strong>, conecta la misma cuenta y abre el libro de la
+                  lista.
+                </li>
+              </ol>
+              <p>
+                El permiso de Google dura una hora. Si caduca, sigue escribiendo: se guarda en la tableta. Pulsa
+                <strong>Vuelve a conectar Google</strong>, abajo a la izquierda, para enviarlo.
+              </p>
+              <p>
+                Exportar, importar y las copias de seguridad se hacen desde el ordenador. El
+                <a href="descargas/Manual-de-Novelist.pdf">manual de uso</a> lo explica con más detalle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="seccion manuales-seccion" id="manuales" aria-labelledby="manuales-titulo">
         <div class="contenedor">
           <h2 id="manuales-titulo">Manuales</h2>
@@ -553,18 +644,18 @@
                 <a class="enlace-descarga" href="descargas/Manual-de-Novelist.pdf" download
                   >Descargar el manual de uso</a
                 >
-                <p class="nota-pequena">PDF, 44 páginas, 3,0 MB</p>
+                <p class="nota-pequena">PDF, 47 páginas, 3,1 MB</p>
               </div>
             </li>
             <li class="manual">
               <img src="assets/portada-guia.jpg" width="655" height="927" loading="lazy" alt="" />
               <div>
                 <h3>Guía de instalación</h3>
-                <p>Paso a paso para Windows y Mac, y dónde se guardan tus libros.</p>
+                <p>Paso a paso para Windows, Mac y tableta, y dónde se guardan tus libros.</p>
                 <a class="enlace-descarga" href="descargas/Guia-de-instalacion.pdf" download
                   >Descargar la guía de instalación</a
                 >
-                <p class="nota-pequena">PDF, 9 páginas, 168 KB</p>
+                <p class="nota-pequena">PDF, 10 páginas, 178 KB</p>
               </div>
             </li>
           </ul>
@@ -593,6 +684,14 @@
                 Sí, con tu cuenta de Google. Conecta Google Drive en los dos y activa «Sincronizar este libro»: los
                 cambios pasan de uno a otro. Novelist solo ve en tu Drive los archivos que crea. Lo explica la
                 <a href="privacidad.html">página de privacidad</a>.
+              </p>
+            </details>
+            <details>
+              <summary>¿Puedo usarla en la tableta sin instalarla?</summary>
+              <p>
+                No te lo recomendamos. La página deja escribir, pero el navegador puede borrar tus libros.
+                <a href="#tableta">Instálala primero</a> y ábrela siempre desde su icono. Si ya has escrito algo en el
+                navegador, abre ahí el libro y activa «Sincronizar este libro» en Google Drive antes de cambiar.
               </p>
             </details>
             <details>

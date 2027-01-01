@@ -1150,6 +1150,73 @@ fieldset {
   margin-top: 1.5rem;
 }
 
+/* Tableta */
+.tableta__cabeza p {
+  margin: 1rem 0 0;
+  font-size: 1.5rem;
+}
+
+.tableta__aviso {
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 12px;
+  background: var(--cubierta);
+  color: var(--cubierta-texto);
+}
+
+.tableta__aviso h3 {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+}
+
+.tableta__aviso p {
+  max-width: 44em;
+  margin: 0.6rem 0 1.25rem;
+}
+
+.tableta__aviso .nota-pequena {
+  margin: 0.9rem 0 0;
+}
+
+.tableta__pasos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.tableta ol {
+  margin: 1rem 0 0;
+  padding-left: 1.4em;
+}
+
+.tableta li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.3em;
+}
+
+.tableta li::marker {
+  font-weight: 800;
+}
+
+.tableta__prueba {
+  margin: 1.5rem 0 clamp(3rem, 6vw, 5rem);
+  font-weight: 500;
+}
+
+.tableta__libro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.tableta__libro figure {
+  margin: 0;
+}
+
+.tableta__libro p {
+  margin: 1rem 0 0;
+}
+
 /* Manuales: las portadas reales de los PDF. */
 .manuales {
   display: grid;
@@ -1286,6 +1353,7 @@ details p {
   .revisar__rejilla,
   .seguridad__rejilla,
   .preguntas__rejilla,
+  .tableta__libro,
   .manuales {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1341,6 +1409,7 @@ details p {
     margin-top: 0.75rem;
   }
   .pulir__notas,
+  .tableta__pasos,
   .ritmo__rejilla {
     grid-template-columns: minmax(0, 1fr);
   }

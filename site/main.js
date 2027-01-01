@@ -4,8 +4,15 @@
 (() => {
   const platform = (navigator.userAgentData?.platform ?? navigator.platform ?? '').toLowerCase();
   const agent = navigator.userAgent.toLowerCase();
-  const system =
-    platform.includes('mac') || agent.includes('mac os')
+  // El iPad se presenta como un Mac; se distingue por la pantalla táctil. En el móvil no se destaca nada.
+  const tablet =
+    agent.includes('ipad') ||
+    (agent.includes('macintosh') && navigator.maxTouchPoints > 1) ||
+    (agent.includes('android') && !agent.includes('mobile'));
+  if (!tablet && /iphone|android/.test(agent)) return;
+  const system = tablet
+    ? 'tableta'
+    : platform.includes('mac') || agent.includes('mac os')
       ? 'mac'
       : platform.includes('win') || agent.includes('windows')
         ? 'windows'
@@ -19,14 +26,22 @@
   card.classList.add('descarga--recomendada');
   const badge = document.createElement('span');
   badge.className = 'recomendada';
-  badge.textContent = system === 'mac' ? 'Para tu Mac, si tiene chip de Apple' : 'Para tu ordenador';
+  badge.textContent = {
+    tableta: 'Para tu tableta',
+    mac: 'Para tu Mac, si tiene chip de Apple',
+    windows: 'Para tu ordenador',
+  }[system];
   card.prepend(badge);
 
-  // El botón principal descarga directamente la versión de este sistema.
+  // El botón principal lleva directamente a la versión de este sistema.
   const main = document.getElementById('boton-principal');
   if (main) {
     main.href = link.href;
-    main.textContent = system === 'mac' ? 'Descargar para Mac' : 'Descargar para Windows';
+    main.textContent = {
+      tableta: 'Instalar en la tableta',
+      mac: 'Descargar para Mac',
+      windows: 'Descargar para Windows',
+    }[system];
   }
 })();
 

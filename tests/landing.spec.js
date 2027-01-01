@@ -51,7 +51,7 @@ test('todas las imágenes, PDF y enlaces internos existen', async ({ page, reque
 
 test('los instaladores apuntan a la versión publicada', async ({ page }) => {
   await page.goto('/');
-  const links = page.locator('.descarga a.boton');
+  const links = page.locator('.descarga:not([data-sistema="tableta"]) a.boton');
   await expect(links).toHaveCount(3);
   for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
     expect(href).toMatch(/^https:\/\/github\.com\/borjajoart\/novelist-web\/releases\/download\/v\d+\.\d+\.\d+\//);
@@ -68,6 +68,32 @@ test('destaca la descarga del sistema del visitante', async ({ browser }) => {
   await page.goto('/');
   await expect(page.locator('.descarga--recomendada')).toHaveAttribute('data-sistema', 'mac');
   await expect(page.locator('#boton-principal')).toHaveText('Descargar para Mac');
+  await context.close();
+});
+
+test('en un iPad ofrece instalar la tableta y no la descarga de Mac', async ({ browser }) => {
+  const context = await browser.newContext({
+    userAgent:
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
+    hasTouch: true,
+  });
+  await context.addInitScript(() => Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 }));
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('.descarga--recomendada')).toHaveAttribute('data-sistema', 'tableta');
+  await page.getByRole('link', { name: 'Instalar en la tableta' }).first().click();
+  await expect(page.getByRole('heading', { name: 'Instálala antes de escribir' })).toBeInViewport();
+  await context.close();
+});
+
+test('en un móvil no se destaca ninguna descarga', async ({ browser }) => {
+  const context = await browser.newContext({
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+  });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('.descarga--recomendada')).toHaveCount(0);
   await context.close();
 });
 
@@ -152,7 +178,7 @@ test('sin JavaScript la muestra ya está marcada y las descargas funcionan', asy
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('.muestra')).not.toHaveClass(/muestra--pendiente/);
-  await expect(page.locator('.descarga a.boton')).toHaveCount(3);
+  await expect(page.locator('.descarga a.boton')).toHaveCount(4);
   await context.close();
 });
 
