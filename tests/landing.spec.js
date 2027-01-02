@@ -182,14 +182,30 @@ test('sin JavaScript la muestra ya está marcada y las descargas funcionan', asy
   await context.close();
 });
 
-test('la política de privacidad se abre desde la portada y es accesible', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Privacidad', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Privacidad' })).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-  expect(violations.map((v) => v.id)).toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+for (const [enlace, titulo] of [
+  ['Privacidad', 'Privacidad'],
+  ['Condiciones de uso', 'Condiciones de uso'],
+]) {
+  test(`la página «${titulo}» se abre desde la portada y es accesible`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/');
+    await page.getByRole('link', { name: enlace, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: titulo })).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('los textos legales no tienen huecos sin rellenar y enlazan las licencias', async ({ page }) => {
+  for (const pagina of ['/privacidad.html', '/condiciones.html']) {
+    await page.goto(pagina);
+    await expect.soft(page.locator('main')).not.toContainText(/\[(NOMBRE|CORREO)\]/);
+  }
+  for (const enlace of await page.locator('main a[href$=".txt"]').all()) {
+    const respuesta = await page.request.get(new URL(await enlace.getAttribute('href'), page.url()).href);
+    expect(respuesta.ok()).toBe(true);
+  }
 });
 
 test('la versión de tableta arranca con su almacenamiento y sin errores', async ({ page }) => {
